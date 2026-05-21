@@ -1,0 +1,312 @@
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Arial, sans-serif;
+}
+
+body{
+
+  background:
+  linear-gradient(
+    135deg,
+    #1e293b,
+    #0f172a
+  );
+
+  padding:20px;
+
+  min-height:100vh;
+}
+
+/* PAINEL */
+
+.controls{
+
+  width:100%;
+  max-width:700px;
+
+  margin:auto;
+  margin-bottom:25px;
+
+  background:
+  rgba(255,255,255,0.08);
+
+  backdrop-filter:blur(10px);
+
+  border:
+  1px solid rgba(255,255,255,0.1);
+
+  border-radius:20px;
+
+  padding:25px;
+
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+
+  box-shadow:
+  0 10px 40px rgba(0,0,0,0.4);
+}
+
+h1{
+
+  text-align:center;
+
+  color:white;
+
+  font-size:36px;
+
+  margin-bottom:10px;
+}
+
+/* INPUTS */
+
+input{
+
+  padding:14px;
+
+  border:none;
+
+  border-radius:12px;
+
+  font-size:16px;
+
+  outline:none;
+
+  background:
+  rgba(255,255,255,0.92);
+
+  transition:0.2s;
+}
+
+input:focus{
+
+  transform:scale(1.01);
+
+  box-shadow:
+  0 0 10px #3b82f6;
+}
+
+/* BOTÕES */
+
+button{
+
+  padding:15px;
+
+  border:none;
+
+  border-radius:14px;
+
+  cursor:pointer;
+
+  font-size:16px;
+
+  font-weight:bold;
+
+  transition:0.2s;
+}
+
+/* BOTÃO ADICIONAR */
+
+button:first-of-type{
+
+  background:
+  linear-gradient(
+    135deg,
+    #2563eb,
+    #1d4ed8
+  );
+
+  color:white;
+}
+
+/* BOTÃO IMPRIMIR */
+
+button:last-of-type{
+
+  background:
+  linear-gradient(
+    135deg,
+    #16a34a,
+    #15803d
+  );
+
+  color:white;
+}
+
+button:hover{
+
+  transform:translateY(-2px);
+
+  box-shadow:
+  0 8px 20px rgba(0,0,0,0.35);
+}
+
+/* CONTADOR */
+
+#contador{
+
+  color:white;
+
+  text-align:center;
+
+  font-size:18px;
+
+  font-weight:bold;
+
+  margin-top:10px;
+}
+
+/* FOLHA */
+
+.folha{
+
+  width:210mm;
+  height:297mm;
+
+  background:white;
+
+  margin:auto;
+  margin-bottom:20px;
+
+  padding:10mm;
+
+  border-radius:16px;
+
+  box-shadow:
+  0 10px 35px rgba(0,0,0,0.35);
+
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+}
+
+/* ETIQUETA */
+
+.etiqueta{
+
+  height:130mm;
+
+  border-radius:20px;
+
+  border:
+  4px solid #2563eb;
+
+  padding:18px;
+
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+
+  background:
+  linear-gradient(
+    180deg,
+    #ffffff,
+    #f8fafc
+  );
+
+  overflow:hidden;
+
+  box-shadow:
+  inset 0 0 10px rgba(0,0,0,0.06);
+}
+
+/* NOME */
+
+.nome{
+
+  text-align:center;
+
+  font-size:30px;
+
+  font-weight:bold;
+
+  color:#0f172a;
+
+  margin-bottom:10px;
+}
+
+/* IMAGEM */
+
+.imagem-area{
+
+  flex:1;
+
+  display:flex;
+  justify-content:center;
+  align-items:center;
+
+  overflow:hidden;
+}
+
+.imagem-area img{
+
+  max-width:100%;
+  max-height:220px;
+
+  object-fit:contain;
+
+  transition:0.2s;
+}
+
+.imagem-area img:hover{
+
+  transform:scale(1.03);
+}
+
+/* RODAPÉ */
+
+.rodape{
+
+  display:flex;
+  justify-content:space-between;
+
+  background:
+  #eff6ff;
+
+  border-radius:12px;
+
+  padding:10px;
+
+  font-size:20px;
+
+  font-weight:bold;
+
+  color:#1e3a8a;
+}
+
+/* IMPRESSÃO */
+
+@page{
+
+  size:A4;
+  margin:0;
+}
+
+@media print{
+
+  body{
+
+    background:white;
+
+    padding:0;
+  }
+
+  .controls{
+
+    display:none;
+  }
+
+  .folha{
+
+    margin:0;
+
+    border-radius:0;
+
+    box-shadow:none;
+
+    page-break-after:always;
+  }
+
+}

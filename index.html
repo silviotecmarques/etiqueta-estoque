@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EtiquetaEstoque</title>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="controls">
+
+    <h1>EtiquetaEstoque</h1>
+
+    <input type="text" id="nome" placeholder="Nome do Produto">
+
+    <input type="text" id="lote" placeholder="Lote">
+
+    <input type="text" id="validade" placeholder="Validade">
+
+    <input type="file" id="imagem" accept="image/*">
+
+    <input type="text" id="urlImagem" placeholder="URL da imagem">
+
+    <button onclick="adicionarProduto()">
+      ADICIONAR PRODUTO
+    </button>
+
+    <button onclick="imprimirEtiquetas()">
+      IMPRIMIR TUDO
+    </button>
+
+    <div id="contador">
+      Produtos adicionados: 0
+    </div>
+
+  </div>
+
+  <div id="area-impressao"></div>
+
+  <script src="script.js"></script>
+
+</body>
+</html>
