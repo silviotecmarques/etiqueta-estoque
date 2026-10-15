@@ -1,312 +1,413 @@
-*{
-  margin:0;
-  padding:0;
-  box-sizing:border-box;
-  font-family:Arial, sans-serif;
+
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap');
+
+/* ========================================
+   IDENTIDADE VISUAL ELYSE LABELS
+======================================== */
+
+:root {
+  --preto: #000000;
+  --preto-secundario: #1A1A1A;
+  --superficie-preta: #111111;
+  --cinza-escuro: #292929;
+  --cinza-medio: #666666;
+  --cinza-neutro: #888888;
+  --cinza-borda: #D9D9D9;
+  --cinza-claro: #EEEEEE;
+  --cinza-superficie: #F2F2F2;
+  --branco: #FFFFFF;
+  --verde-elyse: #35C99A;
 }
 
-body{
-
-  background:
-  linear-gradient(
-    135deg,
-    #1e293b,
-    #0f172a
-  );
-
-  padding:20px;
-
-  min-height:100vh;
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
-/* PAINEL */
-
-.controls{
-
-  width:100%;
-  max-width:700px;
-
-  margin:auto;
-  margin-bottom:25px;
-
-  background:
-  rgba(255,255,255,0.08);
-
-  backdrop-filter:blur(10px);
-
-  border:
-  1px solid rgba(255,255,255,0.1);
-
-  border-radius:20px;
-
-  padding:25px;
-
-  display:flex;
-  flex-direction:column;
-  gap:12px;
-
-  box-shadow:
-  0 10px 40px rgba(0,0,0,0.4);
+body {
+  min-height: 100vh;
+  padding: 36px 24px;
+  background: var(--cinza-superficie);
+  color: var(--preto-secundario);
+  font-family: Montserrat, "Segoe UI", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
 }
 
-h1{
+/* ========================================
+   PAINEL PRINCIPAL
+======================================== */
 
-  text-align:center;
-
-  color:white;
-
-  font-size:36px;
-
-  margin-bottom:10px;
+.controls {
+  position: relative;
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto 32px;
+  padding: 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  background: var(--branco);
+  border: 1px solid var(--cinza-borda);
+  border-radius: 18px;
+  box-shadow: 0 8px 32px rgb(0 0 0 / 4%);
 }
 
-/* INPUTS */
+/* ========================================
+   TÍTULO CENTRALIZADO E DESTACADO
+======================================== */
 
-input{
-
-  padding:14px;
-
-  border:none;
-
-  border-radius:12px;
-
-  font-size:16px;
-
-  outline:none;
-
-  background:
-  rgba(255,255,255,0.92);
-
-  transition:0.2s;
+.controls h1 {
+  width: 100%;
+  margin: 0 0 18px;
+  padding: 0 0 22px;
+  color: var(--preto);
+  text-align: center;
+  font-family: Montserrat, "Segoe UI", Arial, sans-serif;
+  font-size: clamp(32px, 4vw, 44px);
+  font-weight: 800;
+  letter-spacing: -1.5px;
+  line-height: 1.2;
+  border-bottom: 1px solid var(--cinza-borda);
 }
 
-input:focus{
-
-  transform:scale(1.01);
-
-  box-shadow:
-  0 0 10px #3b82f6;
+.controls h1::after {
+  content: "";
+  display: block;
+  width: 76px;
+  height: 5px;
+  margin: 16px auto 0;
+  background: var(--preto);
+  border-radius: 5px;
 }
 
-/* BOTÕES */
+/* ========================================
+   CAMPOS DO FORMULÁRIO
+======================================== */
 
-button{
-
-  padding:15px;
-
-  border:none;
-
-  border-radius:14px;
-
-  cursor:pointer;
-
-  font-size:16px;
-
-  font-weight:bold;
-
-  transition:0.2s;
+input {
+  display: block;
+  width: 100%;
+  min-height: 54px;
+  padding: 15px 18px;
+  background: #FAFAFA;
+  color: var(--preto-secundario);
+  border: 1px solid var(--cinza-borda);
+  border-radius: 11px;
+  outline: none;
+  font: inherit;
+  font-size: 14px;
+  transition:
+    background 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease;
 }
 
-/* BOTÃO ADICIONAR */
-
-button:first-of-type{
-
-  background:
-  linear-gradient(
-    135deg,
-    #2563eb,
-    #1d4ed8
-  );
-
-  color:white;
+input::placeholder {
+  color: var(--cinza-neutro);
 }
 
-/* BOTÃO IMPRIMIR */
-
-button:last-of-type{
-
-  background:
-  linear-gradient(
-    135deg,
-    #16a34a,
-    #15803d
-  );
-
-  color:white;
+input:hover {
+  border-color: #B5B5B5;
 }
 
-button:hover{
-
-  transform:translateY(-2px);
-
-  box-shadow:
-  0 8px 20px rgba(0,0,0,0.35);
+input:focus {
+  background: var(--branco);
+  border-color: var(--preto);
+  box-shadow: 0 0 0 3px rgb(0 0 0 / 5%);
 }
 
-/* CONTADOR */
+/* SELEÇÃO DE IMAGEM */
 
-#contador{
-
-  color:white;
-
-  text-align:center;
-
-  font-size:18px;
-
-  font-weight:bold;
-
-  margin-top:10px;
+input[type="file"] {
+  padding: 8px 10px;
+  background: #FAFAFA;
+  cursor: pointer;
 }
 
-/* FOLHA */
-
-.folha{
-
-  width:210mm;
-  height:297mm;
-
-  background:white;
-
-  margin:auto;
-  margin-bottom:20px;
-
-  padding:10mm;
-
-  border-radius:16px;
-
-  box-shadow:
-  0 10px 35px rgba(0,0,0,0.35);
-
-  display:flex;
-  flex-direction:column;
-  justify-content:space-between;
+input[type="file"]::file-selector-button {
+  min-height: 36px;
+  margin-right: 12px;
+  padding: 8px 14px;
+  background: var(--cinza-claro);
+  color: var(--preto-secundario);
+  border: 0;
+  border-radius: 7px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 180ms ease;
 }
 
-/* ETIQUETA */
-
-.etiqueta{
-
-  height:130mm;
-
-  border-radius:20px;
-
-  border:
-  4px solid #2563eb;
-
-  padding:18px;
-
-  display:flex;
-  flex-direction:column;
-  justify-content:space-between;
-
-  background:
-  linear-gradient(
-    180deg,
-    #ffffff,
-    #f8fafc
-  );
-
-  overflow:hidden;
-
-  box-shadow:
-  inset 0 0 10px rgba(0,0,0,0.06);
+input[type="file"]::file-selector-button:hover {
+  background: #DCDCDC;
 }
 
-/* NOME */
+/* ========================================
+   BOTÕES
+======================================== */
 
-.nome{
-
-  text-align:center;
-
-  font-size:30px;
-
-  font-weight:bold;
-
-  color:#0f172a;
-
-  margin-bottom:10px;
+button {
+  width: 100%;
+  min-height: 52px;
+  padding: 14px 18px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    background 180ms ease,
+    color 180ms ease,
+    border-color 180ms ease,
+    transform 180ms ease;
 }
 
-/* IMAGEM */
-
-.imagem-area{
-
-  flex:1;
-
-  display:flex;
-  justify-content:center;
-  align-items:center;
-
-  overflow:hidden;
+button:active {
+  transform: scale(0.99);
 }
 
-.imagem-area img{
-
-  max-width:100%;
-  max-height:220px;
-
-  object-fit:contain;
-
-  transition:0.2s;
+button:focus-visible {
+  outline: 3px solid var(--cinza-neutro);
+  outline-offset: 3px;
 }
 
-.imagem-area img:hover{
+/* ADICIONAR PRODUTO */
 
-  transform:scale(1.03);
+.controls button:first-of-type {
+  background: var(--preto);
+  color: var(--branco);
 }
 
-/* RODAPÉ */
-
-.rodape{
-
-  display:flex;
-  justify-content:space-between;
-
-  background:
-  #eff6ff;
-
-  border-radius:12px;
-
-  padding:10px;
-
-  font-size:20px;
-
-  font-weight:bold;
-
-  color:#1e3a8a;
+.controls button:first-of-type:hover {
+  background: var(--preto-secundario);
 }
 
-/* IMPRESSÃO */
+/* IMPRIMIR TUDO */
 
-@page{
-
-  size:A4;
-  margin:0;
+.controls button:last-of-type {
+  background: var(--branco);
+  color: var(--preto);
+  border-color: var(--cinza-borda);
 }
 
-@media print{
+.controls button:last-of-type:hover {
+  background: var(--cinza-superficie);
+  border-color: var(--cinza-neutro);
+}
 
-  body{
+/* ========================================
+   CONTADOR DE PRODUTOS
+======================================== */
 
-    background:white;
+#contador {
+  margin-top: 4px;
+  padding-top: 18px;
+  color: var(--cinza-medio);
+  border-top: 1px solid var(--cinza-claro);
+  font-size: 13px;
+  line-height: 1.6;
+  font-weight: 600;
+}
 
-    padding:0;
+/* ========================================
+   ÁREA DE IMPRESSÃO
+======================================== */
+
+#area-impressao {
+  width: 100%;
+}
+
+/* ========================================
+   FOLHA A4
+======================================== */
+
+.folha {
+  width: 210mm;
+  height: 297mm;
+  margin: 0 auto 28px;
+  padding: 8mm;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 5mm;
+  background: var(--branco);
+  border: 1px solid var(--cinza-borda);
+  border-radius: 12px;
+  box-shadow: 0 8px 30px rgb(0 0 0 / 5%);
+}
+
+/* ========================================
+   ETIQUETA DO PRODUTO
+======================================== */
+
+.etiqueta {
+  position: relative;
+  width: 100%;
+  height: 135mm;
+  min-height: 0;
+  padding: 7mm;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 3mm;
+  overflow: hidden;
+  background: var(--branco);
+  border: 1.1mm solid var(--preto);
+  border-radius: 4mm;
+  color: var(--preto);
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+/* NOME DO PRODUTO */
+
+.nome {
+  flex: 0 0 auto;
+  margin: 0;
+  padding: 1mm 3mm 3mm;
+  color: var(--preto);
+  text-align: center;
+  font-size: 27pt;
+  line-height: 1.12;
+  font-weight: 800;
+  letter-spacing: -0.5pt;
+  overflow-wrap: anywhere;
+  border-bottom: 0.5mm solid var(--cinza-claro);
+}
+
+/* ÁREA DA IMAGEM */
+
+.imagem-area {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  padding: 2mm;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  background: var(--branco);
+}
+
+/* IMAGEM DO PRODUTO */
+
+.imagem-area img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  object-position: center;
+}
+
+/* ========================================
+   LOTE E VALIDADE
+======================================== */
+
+.rodape {
+  flex: 0 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3mm;
+  padding-top: 4mm;
+  background: var(--branco);
+  border-top: 0.5mm solid var(--cinza-borda);
+  color: var(--preto-secundario);
+  font-size: 12pt;
+  line-height: 1.35;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.rodape > div {
+  min-width: 0;
+  padding: 2.5mm 3mm;
+  background: var(--cinza-superficie);
+  border: 0.3mm solid var(--cinza-borda);
+  border-radius: 2mm;
+}
+
+.rodape > div:last-child {
+  text-align: right;
+}
+
+/* ========================================
+   RESPONSIVIDADE
+======================================== */
+
+@media (max-width: 700px) {
+  body {
+    padding: 14px;
   }
 
-  .controls{
-
-    display:none;
+  .controls {
+    padding: 22px;
+    border-radius: 14px;
   }
 
-  .folha{
-
-    margin:0;
-
-    border-radius:0;
-
-    box-shadow:none;
-
-    page-break-after:always;
+  .controls h1 {
+    font-size: 32px;
   }
 
+  .folha {
+    margin-left: 0;
+    margin-right: 0;
+  }
+}
+
+/* ========================================
+   IMPRESSÃO A4
+======================================== */
+
+@page {
+  size: A4 portrait;
+  margin: 0;
+}
+
+@media print {
+  html,
+  body {
+    width: 210mm;
+    min-height: 0;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #FFFFFF !important;
+  }
+
+  body {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .controls {
+    display: none !important;
+  }
+
+  .folha {
+    width: 210mm;
+    height: 297mm;
+    margin: 0 !important;
+    padding: 8mm;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    break-after: page;
+    page-break-after: always;
+  }
+
+  .folha:last-child {
+    break-after: auto;
+    page-break-after: auto;
+  }
+
+  .etiqueta {
+    break-inside: avoid;
+    page-break-inside: avoid;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
 }
