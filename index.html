@@ -3,43 +3,61 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>EtiquetaEstoque</title>
-
+  <title>Elyse Labels</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-
   <div class="controls">
-
     <h1>Elyse Labels</h1>
 
+    <input
+      type="text"
+      id="codigoBarras"
+      placeholder="Leia o código de barras com o leitor USB"
+      autocomplete="off"
+      inputmode="numeric"
+    >
+
+    <div id="statusBusca" role="status" aria-live="polite">
+      Aguardando leitura do código de barras...
+    </div>
+
+    <section id="galeriaImagens" hidden>
+      <h2>Escolha a imagem do produto</h2>
+      <p>Confira as imagens encontradas e selecione a correta.</p>
+      <div id="resultadosImagens" class="galeria"></div>
+    </section>
+
+    <div id="previaImagem" hidden>
+      <h2>Imagem selecionada</h2>
+      <img
+        id="imagemEncontrada"
+        alt="Prévia da imagem selecionada"
+      >
+      <button type="button" id="trocarImagem">
+        Escolher outra imagem
+      </button>
+    </div>
+
     <input type="text" id="nome" placeholder="Nome do Produto">
-
     <input type="text" id="lote" placeholder="Lote">
-
     <input type="text" id="validade" placeholder="Validade">
-
     <input type="file" id="imagem" accept="image/*">
-
     <input type="text" id="urlImagem" placeholder="URL da imagem">
 
-    <button onclick="adicionarProduto()">
+    <button type="button" onclick="adicionarProduto()">
       ADICIONAR PRODUTO
     </button>
 
-    <button onclick="imprimirEtiquetas()">
+    <button type="button" onclick="imprimirEtiquetas()">
       IMPRIMIR TUDO
     </button>
 
-    <div id="contador">
-      Produtos adicionados: 0
-    </div>
-
+    <div id="contador">Produtos adicionados: 0</div>
   </div>
 
   <div id="area-impressao"></div>
 
   <script src="script.js"></script>
-
 </body>
 </html>
