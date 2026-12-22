@@ -4,13 +4,13 @@
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer"><title>Elyse Labels</title><link rel="icon" href="favicon.ico"><link rel="stylesheet" href="style.css">
 </head><body>
-<header class="masthead no-print"><div class="brand"><span class="brand-mark">E</span><div><h1>Elyse Labels</h1><p>Etiquetas de estoque</p></div></div><span class="badge"><span class="online-dot"></span> <span>Versão 2 · A4</span></span></header>
+<header class="masthead no-print"><div class="brand"><span class="brand-mark">E</span><div><h1>Elyse Labels</h1><p>Etiquetas de estoque</p></div></div><span class="badge"><span class="online-dot"></span> <span>Versão 2.1 · A4</span></span></header>
 <main class="layout">
 <aside class="no-print controls">
 <section class="panel"><div class="section-title"><span class="step">01</span><div><h2>Buscar produto</h2><p>Use o leitor USB ou digite o código.</p></div></div>
 <label for="codigoBarras">Código de barras</label><div class="search-row"><input id="codigoBarras" inputmode="numeric" autocomplete="off" maxlength="32" placeholder="Leia ou digite o código"><button id="buscar">Buscar</button></div>
 <p id="statusBusca" class="status" role="status" aria-live="polite">Aguardando leitura do código de barras.</p>
-<section id="galeriaImagens" hidden><h3>Escolha a imagem</h3><p class="muted">Confira a embalagem antes de selecionar.</p><div id="resultadosImagens" class="galeria"></div></section>
+<button id="abrirGaleria" type="button" class="secondary" hidden>Ver imagens da pesquisa</button>
 <div id="previaImagem" hidden><img id="imagemEncontrada" alt="Prévia da imagem selecionada" referrerpolicy="no-referrer"><button id="trocarImagem" class="secondary" type="button">Escolher outra imagem</button><button id="removerImagem" type="button" class="secondary">Remover imagem</button></div>
 </section>
 <section class="panel"><div class="section-title"><span class="step">02</span><div><h2 id="form-title">Nova etiqueta</h2><p>Preencha as informações de estoque.</p></div></div>
@@ -33,6 +33,7 @@
 <div id="area-impressao" aria-label="Prévia das folhas A4"></div>
 </section>
 </main>
+<dialog id="galeriaImagens" class="image-browser no-print" aria-labelledby="tituloGaleria"><header class="gallery-header"><div><h2 id="tituloGaleria">Pesquisa de imagens</h2><p>Escolha a embalagem correta para a etiqueta.</p></div><button id="fecharGaleria" class="secondary" type="button" aria-label="Fechar pesquisa de imagens">Fechar ✕</button></header><div class="gallery-search"><label for="codigoGaleria">Código de barras</label><div class="search-row"><input id="codigoGaleria" inputmode="numeric" autocomplete="off" maxlength="32" placeholder="Leia ou digite o código"><button id="buscarGaleria" type="button">Buscar imagens</button></div><p id="statusGaleria" class="status" role="status" aria-live="polite"></p></div><div id="resultadosImagens" class="galeria" aria-label="Imagens encontradas"></div><footer class="gallery-footer">Confira a embalagem e a apresentação do produto antes de selecionar.</footer></dialog>
 <footer class="no-print">Elyse Labels · Os lançamentos ficam apenas nesta sessão do navegador.</footer>
 <script src="labels-core.js"></script><script src="script.js"></script>
 </body></html>
