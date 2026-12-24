@@ -13,3 +13,9 @@ test("texto do produto e candidato preservado como texto",()=>{const x="<img src
 test("impressao sem produto",()=>{a.deepEqual(C.counts([]),{products:0,labels:0,sheets:0});a.deepEqual(C.sheets([]),[]);});
 
 test("gabaritos concretos: 1+2+3=6 etiquetas e 3 folhas; 10 unidades=5 folhas",()=>{const rows=[p({quantidade:"1"}),p({quantidade:"2"},"2"),p({quantidade:"3"},"3")];a.deepEqual(C.counts(rows),{products:3,labels:6,sheets:3});a.equal(C.counts([p({quantidade:"10"})]).sheets,5);});
+
+test("validade: formatação progressiva e formatos anteriores",()=>{
+ for(const [raw,expected] of [["2","2"],["22","22"],["221","22/1"],["2212","22/12"],["22/122","22/12/2"],["22122026","22/12/2026"],["12/202","12/202"],["12/2027","12/2027"],["",""]])a.equal(C.formatValidityInput(raw),expected);
+ for(const [raw,expected] of [["2212","22/12"],["22122026","22/12/2026"],["12/2027","12/2027"],["29/02","29/02"],["29/02/2028","29/02/2028"],["",""]])a.equal(p({validade:raw}).validade,expected);
+});
+test("validade: rejeita dias, meses, anos e formatos inválidos",()=>{for(const raw of ["31/02","31/04","00/12","22/00","22/13","29/02/2026","29/02/1900","12/0000","13/2027","22/12/0000","22/12/26","22//12","abc","123"])a.throws(()=>p({validade:raw}),/Validade inválida/);a.equal(p({validade:"29/02/2000"}).validade,"29/02/2000");});

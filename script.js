@@ -60,6 +60,20 @@ $("trocarImagem").addEventListener("click",()=>{if($("resultadosImagens").childr
 $("removerImagem").addEventListener("click",()=>{addingVersion++;selectionId++;editImage="";selectedUrl="";selectedCode="";$("imagem").value="";$("urlImagem").value="";$("previaImagem").hidden=true;$("imagemEncontrada").removeAttribute("src");});
 $("imagem").addEventListener("change",()=>{addingVersion++;selectionId++;if($("imagem").files[0]){$("urlImagem").value="";editImage="";selectedUrl="";selectedCode="";$("previaImagem").hidden=true;}});
 $("urlImagem").addEventListener("input",()=>{addingVersion++;selectionId++;if($("urlImagem").value.trim())$("imagem").value="";if($("urlImagem").value!==selectedUrl){selectedUrl="";selectedCode="";$("previaImagem").hidden=true;editImage="";}});
+const validityField=$("validade");
+validityField.addEventListener("input",()=>{
+ const oldValue=validityField.value, formatted=C.formatValidityInput(oldValue);
+ if(oldValue===formatted)return;
+ const caret=validityField.selectionStart;
+ validityField.value=formatted;
+ if(typeof caret==="number"&&typeof validityField.setSelectionRange==="function"){
+  const before=oldValue.slice(0,caret).replace(/\D/g,"").length;
+  let position=0,seen=0;
+  while(position<formatted.length&&seen<before){if(/\d/.test(formatted[position]))seen++;position++;}
+  if(caret===oldValue.length)position=formatted.length;
+  validityField.setSelectionRange(position,position);
+ }
+});
 for(const id of ["nome","lote","validade","quantidade","codigoBarras"])$(id).addEventListener("input",()=>{addingVersion++});
 function readFile(file){C.fileAllowed(file);return new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>{try{resolve(C.rasterData(reader.result))}catch(e){reject(e)}};reader.onerror=()=>reject(Error("Não foi possível abrir a imagem."));reader.readAsDataURL(file);});}
 function resetForm(){addingVersion++;closeGallery();invalidateSearch(false);form.reset();campo.value="";$("quantidade").value="1";editId=null;editImage="";$("form-title").textContent="Nova etiqueta";$("adicionar").textContent="Adicionar produto";$("cancelar").hidden=true;status("statusBusca","Aguardando leitura do código de barras.");}

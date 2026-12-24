@@ -4,7 +4,7 @@
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer"><title>Elyse Labels</title><link rel="icon" href="favicon.ico"><link rel="stylesheet" href="style.css">
 </head><body>
-<header class="masthead no-print"><div class="brand"><span class="brand-mark">E</span><div><h1>Elyse Labels</h1><p>Etiquetas de estoque</p></div></div><span class="badge"><span class="online-dot"></span> <span>Versão 2.1 · A4</span></span></header>
+<header class="masthead no-print"><div class="brand"><span class="brand-mark">E</span><div><h1>Elyse Labels</h1><p>Etiquetas de estoque</p></div></div><span class="badge"><span class="online-dot"></span> <span>Versão 2.2 · A4</span></span></header>
 <main class="layout">
 <aside class="no-print controls">
 <section class="panel"><div class="section-title"><span class="step">01</span><div><h2>Buscar produto</h2><p>Use o leitor USB ou digite o código.</p></div></div>
@@ -16,7 +16,7 @@
 <section class="panel"><div class="section-title"><span class="step">02</span><div><h2 id="form-title">Nova etiqueta</h2><p>Preencha as informações de estoque.</p></div></div>
 <form id="produtoForm">
 <label for="nome">Nome do produto *</label><input id="nome" required maxlength="120" placeholder="Ex.: Produto 500 ml">
-<div class="two"><div><label for="lote">Lote</label><input id="lote" maxlength="40" placeholder="Ex.: L0126"></div><div><label for="validade">Validade</label><input id="validade" maxlength="30" placeholder="Ex.: 12/2027"></div></div>
+<div class="two"><div><label for="lote">Lote</label><input id="lote" maxlength="40" placeholder="Ex.: L0126"></div><div><label for="validade">Validade</label><input id="validade" inputmode="numeric" autocomplete="off" maxlength="10" placeholder="DD/MM/AAAA ou MM/AAAA"></div></div>
 <label for="quantidade">Quantidade de etiquetas</label><input id="quantidade" type="number" min="1" max="99" value="1" required>
 <label for="imagem">Imagem do computador (opcional)</label><input id="imagem" type="file" accept="image/png,image/jpeg,image/webp,image/gif"><p class="muted">PNG, JPEG, WebP ou GIF, até 5 MB.</p>
 <label for="urlImagem">Ou URL da imagem (HTTPS)</label><input id="urlImagem" type="text" autocomplete="off" maxlength="4096" placeholder="https://...">
